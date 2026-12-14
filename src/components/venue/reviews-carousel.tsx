@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Quote, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import type { VenueReview } from "@/config/venue";
 
 const SPEED = 0.035; // px por ms
@@ -134,27 +134,32 @@ export function ReviewsCarousel({ items }: { items: VenueReview[] }) {
         <figure
           key={i}
           aria-hidden={i >= items.length || undefined}
-          className="flex w-[80vw] max-w-[340px] shrink-0 flex-col rounded-md border border-border bg-card p-6"
+          className="flex w-[78vw] max-w-[320px] shrink-0 flex-col rounded-md border border-border bg-card p-5"
         >
-          <div className="flex items-center justify-between">
-            <span aria-label={`Nota ${r.rating} de 5`} className="flex">
-              {Array.from({ length: 5 }, (_, s) => (
-                <Star
-                  key={s}
-                  aria-hidden
-                  className={`h-4 w-4 ${s < Math.round(r.rating) ? "fill-amber-400 text-amber-400" : "fill-amber-400/25 text-amber-400/25"}`}
-                />
-              ))}
+          <figcaption className="flex items-center gap-3">
+            <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary font-heading text-lg text-primary">
+              {r.author.charAt(0)}
             </span>
-            <Quote aria-hidden className="h-5 w-5 text-primary/40" />
-          </div>
-          <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground">{r.quote}</blockquote>
-          <figcaption className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">{r.author}</span> · {r.kind}
-            <span className="block text-xs">
-              {r.source} · {r.date}
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[15px] font-semibold text-foreground">{r.author}</span>
+              <span className="text-xs text-muted-foreground">
+                {r.source} · {r.date}
+              </span>
             </span>
           </figcaption>
+          <span aria-label={`Nota ${r.rating} de 5`} className="mt-4 flex">
+            {Array.from({ length: 5 }, (_, s) => (
+              <Star
+                key={s}
+                aria-hidden
+                className={`h-4 w-4 ${s < Math.round(r.rating) ? "fill-amber-400 text-amber-400" : "fill-amber-400/25 text-amber-400/25"}`}
+              />
+            ))}
+          </span>
+          <blockquote className="mb-4 mt-2.5 line-clamp-6 text-[15px] leading-relaxed text-foreground">{r.quote}</blockquote>
+          {r.kind ? (
+            <span className="mt-auto self-start rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">{r.kind}</span>
+          ) : null}
         </figure>
       ))}
     </div>

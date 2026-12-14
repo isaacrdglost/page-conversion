@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, MapPin, Plus } from "lucide-react";
+import { ArrowRight, ChevronRight, MapPin, Plus } from "lucide-react";
 import { ThemeInjector } from "@/components/theme-injector";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { InstagramIcon } from "@/components/icons/instagram";
@@ -12,6 +12,8 @@ import { MotionRoot } from "@/components/venue/motion-root";
 import { Photo } from "@/components/venue/photo";
 import { ReviewsCarousel } from "@/components/venue/reviews-carousel";
 import { QuoteLink } from "@/components/venue/quote-link";
+import { ShareButton } from "@/components/venue/share-button";
+import { MapEmbed } from "@/components/venue/map-embed";
 import type { VenueConfig, VenueEvent, VenuePhoto } from "@/config/venue";
 
 /** Conteúdo um pouco mais estreito que o padrão, para centralizar a leitura. */
@@ -66,6 +68,47 @@ function Highlights({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function StatItem({ stat, hidden = false, className = "" }: { stat: VenueConfig["stats"][number]; hidden?: boolean; className?: string }) {
+  return (
+    <li aria-hidden={hidden || undefined} className={`flex shrink-0 items-center gap-3 ${className}`}>
+      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background text-primary">
+        <Icon name={stat.icon} size={18} />
+      </span>
+      <span>
+        <CountUp value={stat.value} className="block font-heading text-3xl leading-none text-foreground" />
+        <span className="whitespace-nowrap text-xs text-muted-foreground">{stat.label}</span>
+      </span>
+    </li>
+  );
+}
+
+/** Passos lado a lado, ligados por uma trilha com setas. */
+function StepsTrail({ steps }: { steps: VenueConfig["steps"] }) {
+  return (
+    <ol className="mx-auto mt-9 grid max-w-[880px] grid-cols-3">
+      {steps.map((step, i) => (
+        <Reveal as="li" key={step.title} delay={0.08 * i} className="relative flex flex-col items-center px-1 text-center sm:px-5">
+          {i < steps.length - 1 ? (
+            <span aria-hidden className="absolute left-[calc(50%+1.75rem)] right-[calc(-50%+1.75rem)] top-6 border-t border-dashed border-primary/40">
+              <span className="absolute left-1/2 top-0 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-background text-primary">
+                <ChevronRight className="h-4 w-4" />
+              </span>
+            </span>
+          ) : null}
+          <span aria-hidden className="relative flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <Icon name={step.icon} size={20} />
+            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border border-background bg-secondary text-[11px] font-semibold text-primary">
+              {i + 1}
+            </span>
+          </span>
+          <h3 className="mt-3 font-sans text-[13px] font-semibold leading-tight text-foreground sm:text-lg">{step.title}</h3>
+          <p className="mt-1.5 hidden text-sm leading-relaxed text-muted-foreground sm:block">{step.text}</p>
+        </Reveal>
+      ))}
+    </ol>
   );
 }
 
@@ -176,17 +219,17 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
         </section>
 
         <section aria-label="Números" className="border-y border-border bg-muted">
-          <ul className={`${WRAP} grid grid-cols-2 gap-y-6 py-7 sm:grid-cols-4`}>
+          {/* Celular: os números passam devagar numa faixa. */}
+          <div className="overflow-hidden py-5 sm:hidden">
+            <ul className="venue-marquee venue-marquee-slow flex w-max">
+              {[...c.stats, ...c.stats].map((s, i) => (
+                <StatItem key={i} stat={s} hidden={i >= c.stats.length} className="pr-10" />
+              ))}
+            </ul>
+          </div>
+          <ul className={`${WRAP} hidden grid-cols-4 py-7 sm:grid`}>
             {c.stats.map((s) => (
-              <li key={s.label} className="flex items-center gap-3">
-                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background text-primary">
-                  <Icon name={s.icon} size={18} />
-                </span>
-                <span>
-                  <CountUp value={s.value} className="block font-heading text-3xl leading-none text-foreground" />
-                  <span className="text-xs text-muted-foreground">{s.label}</span>
-                </span>
-              </li>
+              <StatItem key={s.label} stat={s} />
             ))}
           </ul>
         </section>
@@ -249,24 +292,11 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
 
         <section className="py-14 sm:py-20">
           <div className={WRAP}>
-            <Reveal>
+            <Reveal className="text-center">
               <Eyebrow>Como funciona</Eyebrow>
               <Title className="mt-3">Da primeira mensagem à festa</Title>
             </Reveal>
-            <ol className="mt-9 grid gap-7 md:grid-cols-3">
-              {c.steps.map((step, i) => (
-                <Reveal as="li" key={step.title} delay={0.08 * i}>
-                  <div className="flex items-center gap-3">
-                    <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                      <Icon name={step.icon} size={19} />
-                    </span>
-                    <span className="font-heading text-2xl text-primary">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">{step.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-                </Reveal>
-              ))}
-            </ol>
+            <StepsTrail steps={c.steps} />
           </div>
         </section>
 
@@ -332,24 +362,20 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
                 <MapPin aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 {c.contact.address}
               </p>
+              <div className="mt-5 flex flex-wrap gap-2">
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.contact.address ?? "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-primary"
+                className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-primary"
               >
                 Como chegar
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </a>
+              <ShareButton title={c.seo.title} />
+              </div>
             </Reveal>
-            {c.contact.mapEmbedUrl ? (
-              <iframe
-                title={`Mapa: ${c.contact.address ?? ""}`}
-                src={c.contact.mapEmbedUrl}
-                loading="lazy"
-                className="aspect-[4/3] w-full rounded-md border border-border"
-              />
-            ) : null}
+            {c.contact.mapEmbedUrl ? <MapEmbed src={c.contact.mapEmbedUrl} title={`Mapa: ${c.contact.address ?? ""}`} /> : null}
           </div>
         </section>
       </main>
@@ -360,7 +386,7 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
             <Image src={c.logo.src} alt={c.logo.alt} width={c.logo.width} height={c.logo.height} unoptimized className="h-10 w-auto" />
             <p className="mt-3 text-sm text-muted-foreground">{c.footer.line}</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {c.contact.instagram ? (
               <a href={c.contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="rounded-full border border-border p-2.5 text-foreground transition-colors duration-150 hover:border-primary">
                 <InstagramIcon className="h-5 w-5" />
@@ -373,6 +399,7 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
                 </svg>
               </a>
             ) : null}
+            <ShareButton title={c.seo.title} />
             <p className="text-sm text-muted-foreground">© {year} · {c.footer.city}</p>
           </div>
         </div>

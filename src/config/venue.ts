@@ -29,8 +29,8 @@ export interface VenueEvent {
 export interface VenueReview {
   quote: string;
   author: string;
-  /** Tipo de evento, vira o filtro do carrossel: "Casamento", "15 anos"... */
-  kind: string;
+  /** Tipo de evento, só quando a própria avaliação deixa claro. */
+  kind?: string;
   rating: number;
   source: string;
   date: string;

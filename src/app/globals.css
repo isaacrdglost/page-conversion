@@ -192,6 +192,10 @@
   animation: venue-marquee 45s linear infinite;
 }
 
+.venue-marquee-slow {
+  animation-duration: 30s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .venue-marquee {
     animation: none;
