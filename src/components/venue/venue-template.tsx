@@ -115,7 +115,7 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
     <MotionRoot>
       <ThemeInjector theme={c.theme} />
 
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <header data-native-cursor className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className={`${WRAP} flex h-16 items-center justify-between gap-6`}>
           <a href="#topo" aria-label={c.logo.alt} className="shrink-0">
             <Image src={c.logo.src} alt={c.logo.alt} width={c.logo.width} height={c.logo.height} priority unoptimized className="h-10 w-auto" />
@@ -270,13 +270,13 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
           </div>
         </section>
 
-        <section id="avaliacoes" className="scroll-mt-16 bg-muted py-14 sm:py-20">
+        <section id="avaliacoes" className="scroll-mt-16 overflow-x-clip bg-muted py-14 sm:py-20">
           <div className={WRAP}>
             <Reveal className="flex flex-wrap items-end justify-between gap-5">
               <Title>{c.reviews.title}</Title>
               <GoogleRating google={c.google} />
             </Reveal>
-            <div className="mt-8">
+            <div className="mt-8 lg:relative lg:left-1/2 lg:w-screen lg:-translate-x-1/2">
               <ReviewsCarousel items={c.reviews.items} />
             </div>
           </div>
@@ -290,12 +290,12 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
             </Reveal>
             <Reveal delay={0.1} className="divide-y divide-border border-y border-border">
               {c.faq.map((item) => (
-                <details key={item.question} className="group py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-foreground sm:text-base [&::-webkit-details-marker]:hidden">
+                <details key={item.question} className="group">
+                  <summary className="flex min-h-12 cursor-pointer py-4 list-none items-center justify-between gap-4 text-[15px] font-semibold text-foreground sm:text-base [&::-webkit-details-marker]:hidden">
                     {item.question}
                     <Plus aria-hidden className="h-5 w-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-45" />
                   </summary>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{item.answer}</p>
+                  <p className="-mt-1 pb-4 text-[15px] leading-relaxed text-muted-foreground">{item.answer}</p>
                 </details>
               ))}
             </Reveal>

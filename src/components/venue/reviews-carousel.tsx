@@ -1,123 +1,162 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Quote, Star } from "lucide-react";
 import type { VenueReview } from "@/config/venue";
 
-const ALL = "Todos";
-const INTERVAL = 6000;
+const SPEED = 0.035; // px por ms
+const RESUME_AFTER = 2500;
+const MIN_CARDS = 8;
 
 /**
- * Depoimentos separados por tipo de evento, num carrossel que avança sozinho.
- * Pausa quando a pessoa passa o mouse, toca ou pediu menos movimento.
+ * Faixa de depoimentos que corre sozinha e em loop. A pessoa pode arrastar
+ * para os lados (dedo ou mouse); depois de soltar, a faixa volta a correr.
  */
 export function ReviewsCarousel({ items }: { items: VenueReview[] }) {
-  const kinds = [ALL, ...Array.from(new Set(items.map((r) => r.kind)))];
-  const [kind, setKind] = useState(ALL);
-  const [paused, setPaused] = useState(false);
   const track = useRef<HTMLDivElement>(null);
-  const visible = kind === ALL ? items : items.filter((r) => r.kind === kind);
+  const repeat = Math.max(1, Math.ceil(MIN_CARDS / Math.max(items.length, 1)));
+  const base = Array.from({ length: repeat }, () => items).flat();
+  // Duas cópias idênticas: ao passar da metade, volta ao início sem salto visível.
+  const loop = [...base, ...base];
 
-  const step = (dir: 1 | -1): void => {
+  useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const card = el.firstElementChild as HTMLElement | null;
-    const width = (card?.offsetWidth ?? el.clientWidth) + 16;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
-    if (dir === 1 && atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
-    else el.scrollBy({ left: dir * width, behavior: "smooth" });
-  };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let pausedUntil = 0;
+    let hovering = false;
+    let dragging = false;
+    let visible = true;
+    let last = performance.now();
+    let pos = el.scrollLeft;
+    let frame = 0;
 
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => step(1), INTERVAL);
-    return () => window.clearInterval(id);
-  }, [paused, kind]);
+    // Distância entre o primeiro card e o mesmo card na segunda cópia.
+    const period = (): number => {
+      const cards = el.children;
+      const a = cards[0] as HTMLElement | undefined;
+      const b = cards[base.length] as HTMLElement | undefined;
+      return a && b ? b.offsetLeft - a.offsetLeft : 0;
+    };
+    const wrap = (): void => {
+      const p = period();
+      if (p <= 0) return;
+      if (pos >= p) pos -= p;
+      if (pos < 0) pos += p;
+    };
 
-  useEffect(() => {
-    track.current?.scrollTo({ left: 0 });
-  }, [kind]);
+    const tick = (now: number): void => {
+      const dt = Math.min(now - last, 64);
+      last = now;
+      if (visible && !hovering && !dragging && !reduced.matches && now > pausedUntil) {
+        pos += dt * SPEED;
+        wrap();
+        el.scrollLeft = pos;
+      } else if (!dragging) {
+        pos = el.scrollLeft;
+        wrap();
+        if (pos !== el.scrollLeft) el.scrollLeft = pos;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+
+    const hold = (): void => {
+      pausedUntil = performance.now() + RESUME_AFTER;
+    };
+
+    // Arrastar com o mouse; no toque o navegador já rola nativamente.
+    let startX = 0;
+    let startScroll = 0;
+    const onDown = (e: PointerEvent): void => {
+      hold();
+      if (e.pointerType !== "mouse") return;
+      dragging = true;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+      el.setPointerCapture(e.pointerId);
+      el.style.cursor = "grabbing";
+    };
+    const onMove = (e: PointerEvent): void => {
+      if (!dragging) return;
+      pos = startScroll - (e.clientX - startX);
+      wrap();
+      el.scrollLeft = pos;
+    };
+    const onUp = (): void => {
+      if (!dragging) return;
+      dragging = false;
+      el.style.cursor = "";
+      hold();
+    };
+    const onEnter = (): void => {
+      hovering = true;
+    };
+    const onLeave = (): void => {
+      hovering = false;
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    io.observe(el);
+
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+    el.addEventListener("touchstart", hold, { passive: true });
+    el.addEventListener("wheel", hold, { passive: true });
+    el.addEventListener("mouseenter", onEnter);
+    el.addEventListener("mouseleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      io.disconnect();
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+      el.removeEventListener("touchstart", hold);
+      el.removeEventListener("wheel", hold);
+      el.removeEventListener("mouseenter", onEnter);
+      el.removeEventListener("mouseleave", onLeave);
+    };
+  }, [base.length]);
 
   return (
     <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      ref={track}
+      role="region"
+      aria-label="Depoimentos de clientes"
+      className="-mx-6 flex cursor-grab select-none gap-4 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:-mx-10 sm:px-10 lg:mx-0 lg:px-10 [&::-webkit-scrollbar]:hidden"
     >
-      {kinds.length > 2 ? (
-        <div role="tablist" aria-label="Tipo de evento" className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:px-0">
-          {kinds.map((k) => (
-            <button
-              key={k}
-              type="button"
-              role="tab"
-              aria-selected={kind === k}
-              onClick={() => setKind(k)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-colors duration-150 ${
-                kind === k
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-foreground hover:border-primary/60"
-              }`}
-            >
-              {k}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
-      <div
-        ref={track}
-        aria-live={paused ? "polite" : "off"}
-        className="-mx-6 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 pb-1 [scrollbar-width:none] sm:-mx-10 sm:px-10 lg:mx-0 lg:px-0"
-      >
-        {visible.map((r) => (
-          <figure
-            key={`${r.author}-${r.quote.slice(0, 12)}`}
-            className="flex w-[84%] shrink-0 snap-start flex-col rounded-md border border-border bg-card p-6 sm:w-[46%] lg:w-[calc((100%-2rem)/3)]"
-          >
-            <div className="flex items-center justify-between">
-              <span aria-label={`Nota ${r.rating} de 5`} className="flex">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star
-                    key={i}
-                    aria-hidden
-                    className={`h-4 w-4 ${i < Math.round(r.rating) ? "fill-amber-400 text-amber-400" : "fill-amber-400/25 text-amber-400/25"}`}
-                  />
-                ))}
-              </span>
-              <Quote aria-hidden className="h-5 w-5 text-primary/40" />
-            </div>
-            <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground">{r.quote}</blockquote>
-            <figcaption className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">{r.author}</span> · {r.kind}
-              <span className="block text-xs">
-                {r.source} · {r.date}
-              </span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-
-      <div className="mt-5 flex justify-end gap-2">
-        <button
-          type="button"
-          onClick={() => step(-1)}
-          aria-label="Depoimento anterior"
-          className="rounded-full border border-border bg-card p-2.5 text-foreground transition-colors duration-150 hover:border-primary"
+      {loop.map((r, i) => (
+        <figure
+          key={i}
+          aria-hidden={i >= items.length || undefined}
+          className="flex w-[80vw] max-w-[340px] shrink-0 flex-col rounded-md border border-border bg-card p-6"
         >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          onClick={() => step(1)}
-          aria-label="Próximo depoimento"
-          className="rounded-full border border-border bg-card p-2.5 text-foreground transition-colors duration-150 hover:border-primary"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-      </div>
+          <div className="flex items-center justify-between">
+            <span aria-label={`Nota ${r.rating} de 5`} className="flex">
+              {Array.from({ length: 5 }, (_, s) => (
+                <Star
+                  key={s}
+                  aria-hidden
+                  className={`h-4 w-4 ${s < Math.round(r.rating) ? "fill-amber-400 text-amber-400" : "fill-amber-400/25 text-amber-400/25"}`}
+                />
+              ))}
+            </span>
+            <Quote aria-hidden className="h-5 w-5 text-primary/40" />
+          </div>
+          <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground">{r.quote}</blockquote>
+          <figcaption className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
+            <span className="font-semibold text-foreground">{r.author}</span> · {r.kind}
+            <span className="block text-xs">
+              {r.source} · {r.date}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
