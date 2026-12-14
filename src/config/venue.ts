@@ -22,8 +22,8 @@ export interface VenueEvent {
   highlights: string[];
   photos: VenuePhoto[];
   cta: string;
-  /** Nome do evento na mensagem de orçamento, ex: "casamento". */
-  formType: string;
+  /** Tipo que já vem marcado no formulário, igual a um dos quote.types. */
+  quoteType: string;
 }
 
 export interface VenueReview {

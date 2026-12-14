@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowRight, MapPin, Plus } from "lucide-react";
 import { ThemeInjector } from "@/components/theme-injector";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
-import { WhatsappIcon } from "@/components/icons/whatsapp";
 import { InstagramIcon } from "@/components/icons/instagram";
 import { CountUp } from "@/components/ui/count-up";
 import { Reveal } from "@/components/ui/reveal";
@@ -12,6 +11,7 @@ import { GoogleRating } from "@/components/venue/google-rating";
 import { MotionRoot } from "@/components/venue/motion-root";
 import { Photo } from "@/components/venue/photo";
 import { ReviewsCarousel } from "@/components/venue/reviews-carousel";
+import { QuoteLink } from "@/components/venue/quote-link";
 import type { VenueConfig, VenueEvent, VenuePhoto } from "@/config/venue";
 
 /** Conteúdo um pouco mais estreito que o padrão, para centralizar a leitura. */
@@ -21,9 +21,6 @@ const SCREEN = "lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center";
 
 const waLink = (phone: string, message: string): string =>
   `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-
-const eventMessage = (type: string): string =>
-  `Olá! Vim pelo site e quero um orçamento de ${type}.\n\nData do evento: \nNúmero de pessoas: \nServiços que quero contratar: `;
 
 function Eyebrow({ children, dark = false }: { children: string; dark?: boolean }) {
   return (
@@ -72,7 +69,7 @@ function Highlights({ items }: { items: string[] }) {
   );
 }
 
-function EventSection({ event, phone, flip }: { event: VenueEvent; phone: string; flip: boolean }) {
+function EventSection({ event, flip }: { event: VenueEvent; flip: boolean }) {
   const [main, ...rest] = event.photos;
   return (
     <section id={event.id} className={`scroll-mt-16 py-14 sm:py-20 ${SCREEN}`}>
@@ -95,16 +92,13 @@ function EventSection({ event, phone, flip }: { event: VenueEvent; phone: string
           <PhotoRail photos={event.photos} label={`Fotos: ${event.eyebrow}`} />
           <Reveal delay={0.1}>
             <Highlights items={event.highlights} />
-            <a
-              href={waLink(phone, eventMessage(event.formType))}
-              target="_blank"
-              rel="noopener noreferrer"
+            <QuoteLink
+              type={event.quoteType}
               className="group mt-7 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary/90"
             >
-              <WhatsappIcon className="h-4 w-4" />
               {event.cta}
               <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-            </a>
+            </QuoteLink>
           </Reveal>
         </div>
       </div>
@@ -230,7 +224,7 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
 
         {c.events.map((event, i) => (
           <div key={event.id} className={i % 2 === 0 ? "bg-muted" : ""}>
-            <EventSection event={event} phone={phone} flip={i % 2 === 1} />
+            <EventSection event={event} flip={i % 2 === 1} />
           </div>
         ))}
 

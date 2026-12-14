@@ -113,7 +113,7 @@ export const recantoCeuAzul: VenueConfig = {
         { src: `${IMG}/noiva-gramado.jpg`, alt: "Noiva sentada no gramado com o vestido aberto e buquê de rosas" },
       ],
       cta: "Orçar meu casamento",
-      formType: "casamento",
+      quoteType: "Casamento",
     },
     {
       id: "quinze-anos",
@@ -131,7 +131,7 @@ export const recantoCeuAzul: VenueConfig = {
         { src: `${IMG}/bolos.jpg`, alt: "Bolos e doces com arranjos de flores" },
       ],
       cta: "Orçar minha festa",
-      formType: "15 anos ou aniversário",
+      quoteType: "15 anos ou aniversário",
     },
     {
       id: "empresas",
@@ -149,7 +149,7 @@ export const recantoCeuAzul: VenueConfig = {
         { src: `${IMG}/mesa-posta.jpg`, alt: "Detalhe de mesa posta com cardápio e taças" },
       ],
       cta: "Orçar meu evento",
-      formType: "formatura ou evento de empresa",
+      quoteType: "Evento de empresa",
     },
   ],
 

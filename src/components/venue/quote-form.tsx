@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { WhatsappIcon } from "@/components/icons/whatsapp";
 import { DatePicker } from "@/components/venue/date-picker";
+import { QUOTE_EVENT } from "@/components/venue/quote-link";
 
 function Chip({
   active,
@@ -62,6 +63,15 @@ export function QuoteForm({
   const [type, setType] = useState(types[0]?.label ?? "");
   const [people, setPeople] = useState("");
   const [chosen, setChosen] = useState<string[]>([]);
+
+  useEffect(() => {
+    const onPick = (e: Event): void => {
+      const picked = (e as CustomEvent<string>).detail;
+      if (types.some((t) => t.label === picked)) setType(picked);
+    };
+    window.addEventListener(QUOTE_EVENT, onPick);
+    return () => window.removeEventListener(QUOTE_EVENT, onPick);
+  }, [types]);
 
   const toggle = (service: string): void =>
     setChosen((current) =>
