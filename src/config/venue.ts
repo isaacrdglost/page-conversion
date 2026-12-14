@@ -1,4 +1,4 @@
-import type { ContactConfig, FaqItem, SeoConfig, ThemeConfig } from "./types";
+import type { ContactConfig, FaqItem, IconName, SeoConfig, ThemeConfig } from "./types";
 
 /**
  * Página de espaço de eventos (chácara, salão, sítio). Layout próprio, com uma
@@ -20,7 +20,7 @@ export interface VenueEvent {
   highlights: string[];
   photos: VenuePhoto[];
   cta: string;
-  /** Valor pré-selecionado no formulário de orçamento. */
+  /** Nome do evento na mensagem de orçamento, ex: "casamento". */
   formType: string;
 }
 
@@ -29,6 +29,7 @@ export interface VenueConfig {
   seo: SeoConfig;
   contact: ContactConfig;
   logo: { src: string; alt: string; width: number; height: number };
+  google: { score: number; count: number; url: string };
   nav: { label: string; href: string }[];
   hero: {
     eyebrow: string;
@@ -37,27 +38,27 @@ export interface VenueConfig {
     cta: string;
     secondaryCta: string;
     photos: VenuePhoto[];
-    proof: string[];
   };
+  stats: { value: string; label: string; icon: IconName }[];
   space: {
     eyebrow: string;
     title: string;
     text: string;
-    features: { title: string; text: string }[];
+    features: { title: string; text: string; icon: IconName }[];
     photos: VenuePhoto[];
   };
   events: VenueEvent[];
-  steps: { title: string; text: string }[];
+  steps: { title: string; text: string; icon: IconName }[];
   reviews: {
     title: string;
-    google: { rating: string; count: string; url: string };
     items: { quote: string; author: string; detail: string; source: string }[];
   };
   faq: FaqItem[];
   quote: {
     title: string;
     text: string;
-    types: string[];
+    types: { label: string; icon: IconName }[];
+    guests: string[];
     services: string[];
   };
   location: { title: string; text: string };

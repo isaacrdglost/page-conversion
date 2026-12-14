@@ -173,3 +173,20 @@
 @utility container-px {
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
+
+/* Faixa de fotos que corre devagar na abertura das páginas de espaço de eventos. */
+@keyframes venue-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.venue-marquee {
+  animation: venue-marquee 45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-marquee {
+    animation: none;
+  }
+}

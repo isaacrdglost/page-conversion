@@ -43,6 +43,7 @@ export const recantoCeuAzul: VenueConfig = {
   },
 
   logo: { src: `${IMG}/logo.svg`, alt: "Recanto Céu Azul", width: 882, height: 462 },
+  google: { score: 4.7, count: 332, url: "https://maps.google.com/maps?cid=14169365746073509280" },
 
   nav: [
     { label: "O espaço", href: "#espaco" },
@@ -55,28 +56,34 @@ export const recantoCeuAzul: VenueConfig = {
   hero: {
     eyebrow: "Chácara para eventos · São José dos Pinhais",
     title: "Casamentos e festas no meio do verde",
-    text: "Uma chácara no Miringuava, perto da cidade, com salão climatizado, gazebo para cerimônia ao ar livre e espaço só pra você no dia.",
-    cta: "Consultar minha data",
-    secondaryCta: "Conhecer o espaço",
+    text: "Chácara no Miringuava, perto da cidade, com salão climatizado e gazebo para cerimônia ao ar livre.",
+    cta: "Consultar data",
+    secondaryCta: "Ver o espaço",
     photos: [
       { src: `${IMG}/gazebo.jpg`, alt: "Gazebo de madeira para cerimônia ao ar livre, com bancos no gramado" },
       { src: `${IMG}/casamento-jardim.jpg`, alt: "Noivos comemorando com os padrinhos no jardim" },
       { src: `${IMG}/mesa-posta.jpg`, alt: "Mesa posta com arranjo de flores no salão" },
     ],
-    proof: ["4,7 no Google · 332 avaliações", "Até 400 convidados", "Um evento por dia"],
   },
+
+  stats: [
+    { value: "400", label: "convidados", icon: "Users" },
+    { value: "332", label: "avaliações no Google", icon: "Star" },
+    { value: "4h", label: "fim da festa", icon: "Moon" },
+    { value: "1", label: "evento por dia", icon: "CalendarCheck" },
+  ],
 
   space: {
     eyebrow: "O espaço",
     title: "Natureza e estrutura no mesmo lugar",
     text: "Você pode alugar só o espaço e trazer seus fornecedores, ou fechar com o buffet e os serviços da casa.",
     features: [
-      { title: "Salão climatizado", text: "Amplo, para recepção, jantar e pista." },
-      { title: "Gazebo e jardins", text: "Cerimônia ao ar livre com mesa rústica e bancos de madeira." },
-      { title: "Piscina e parquinho", text: "Área externa para as crianças e para as fotos." },
-      { title: "Alojamento", text: "Feminino e masculino, com banheiros, para quem vai ficar." },
-      { title: "Buffet próprio", text: "Cozinha tradicional e regional, com cardápio montado com você." },
-      { title: "Estacionamento", text: "No local, com acessibilidade para PcD." },
+      { title: "Salão climatizado", text: "Amplo, para recepção, jantar e pista.", icon: "Snowflake" },
+      { title: "Gazebo e jardins", text: "Cerimônia ao ar livre, com bancos de madeira.", icon: "Trees" },
+      { title: "Piscina e parquinho", text: "Área externa para as crianças.", icon: "WavesLadder" },
+      { title: "Alojamento", text: "Feminino e masculino, com banheiros.", icon: "BedDouble" },
+      { title: "Buffet próprio", text: "Cardápio montado com você.", icon: "UtensilsCrossed" },
+      { title: "Estacionamento", text: "No local, com acessibilidade.", icon: "Car" },
     ],
     photos: [
       { src: `${IMG}/vista-aerea.jpg`, alt: "Vista aérea da chácara, com gramado e mata ao redor", label: "Vista aérea" },
@@ -105,7 +112,7 @@ export const recantoCeuAzul: VenueConfig = {
         { src: `${IMG}/noivos-jardim.jpg`, alt: "Noivos abraçados sob as árvores" },
       ],
       cta: "Orçar meu casamento",
-      formType: "Casamento",
+      formType: "casamento",
     },
     {
       id: "quinze-anos",
@@ -141,19 +148,18 @@ export const recantoCeuAzul: VenueConfig = {
         { src: `${IMG}/mesa-posta.jpg`, alt: "Detalhe de mesa posta" },
       ],
       cta: "Orçar meu evento",
-      formType: "Formatura ou evento de empresa",
+      formType: "formatura ou evento de empresa",
     },
   ],
 
   steps: [
-    { title: "Conte o seu evento", text: "Data, tipo de festa e número de convidados. A gente responde com o orçamento." },
-    { title: "Visite a chácara", text: "Marque um horário para conhecer o salão, o gazebo e os jardins." },
-    { title: "Garanta a data", text: "A reserva é feita com contrato e sinal. Um evento por dia, então a data é sua." },
+    { icon: "MessageCircle", title: "Conte o seu evento", text: "Data, tipo de festa e número de convidados. A gente responde com o orçamento." },
+    { icon: "MapPinned", title: "Visite a chácara", text: "Marque um horário para conhecer o salão, o gazebo e os jardins." },
+    { icon: "Handshake", title: "Garanta a data", text: "A reserva é feita com contrato e sinal. Um evento por dia, então a data é sua." },
   ],
 
   reviews: {
     title: "Quem fez a festa aqui",
-    google: { rating: "4,7", count: "332 avaliações", url: "https://maps.google.com/maps?cid=14169365746073509280" },
     items: [
       { quote: "Fomos recepcionados muito bem.", author: "Daiane", detail: "Casamento, 2025", source: "Casamentos.com.br" },
       { quote: "Lugar perfeito.", author: "Valéria", detail: "Casamento, 2022", source: "Casamentos.com.br" },
@@ -192,7 +198,14 @@ export const recantoCeuAzul: VenueConfig = {
   quote: {
     title: "Veja se a sua data está livre",
     text: "Preencha o básico e a mensagem chega pronta no nosso WhatsApp. Respondemos com o orçamento e os horários de visita.",
-    types: ["Casamento", "15 anos ou aniversário", "Formatura", "Evento de empresa", "Outro"],
+    types: [
+      { label: "Casamento", icon: "Heart" },
+      { label: "15 anos ou aniversário", icon: "Cake" },
+      { label: "Formatura", icon: "GraduationCap" },
+      { label: "Evento de empresa", icon: "Briefcase" },
+      { label: "Outro", icon: "Sparkles" },
+    ],
+    guests: ["Até 100", "100 a 200", "200 a 300", "300 a 400"],
     services: ["Só o espaço", "Buffet", "Decoração", "Iluminação e DJ", "Cerimonialista", "Alojamento"],
   },
 
