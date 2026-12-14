@@ -228,6 +228,25 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
           </div>
         ))}
 
+        <section id="galeria" className={`scroll-mt-16 py-14 sm:py-20 ${SCREEN}`}>
+          <div className={WRAP}>
+            <Reveal>
+              <Eyebrow>{c.gallery.eyebrow}</Eyebrow>
+              <Title className="mt-3">{c.gallery.title}</Title>
+            </Reveal>
+            <Reveal delay={0.1} className="mt-8 grid grid-flow-dense grid-cols-3 gap-2 sm:gap-3 lg:h-[min(62svh,560px)] lg:grid-cols-6 lg:grid-rows-3">
+              {c.gallery.photos.map((photo, i) => (
+                <Photo
+                  key={photo.src}
+                  photo={photo}
+                  sizes="(min-width: 1024px) 18vw, 33vw"
+                  className={i === 0 || i === 7 ? "col-span-2 row-span-2 aspect-square lg:aspect-auto lg:h-full" : "aspect-square lg:aspect-auto lg:h-full"}
+                />
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
         <section className="py-14 sm:py-20">
           <div className={WRAP}>
             <Reveal>

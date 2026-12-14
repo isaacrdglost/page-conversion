@@ -61,6 +61,7 @@ export interface VenueConfig {
     photos: VenuePhoto[];
   };
   events: VenueEvent[];
+  gallery: { eyebrow: string; title: string; photos: VenuePhoto[] };
   steps: { title: string; text: string; icon: IconName }[];
   reviews: {
     title: string;

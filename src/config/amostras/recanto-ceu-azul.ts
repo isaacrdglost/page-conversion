@@ -51,6 +51,7 @@ export const recantoCeuAzul: VenueConfig = {
     { label: "Casamentos", href: "#casamentos" },
     { label: "15 anos", href: "#quinze-anos" },
     { label: "Empresas", href: "#empresas" },
+    { label: "Galeria", href: "#galeria" },
     { label: "Dúvidas", href: "#duvidas" },
   ],
 
@@ -152,6 +153,25 @@ export const recantoCeuAzul: VenueConfig = {
       quoteType: "Evento de empresa",
     },
   ],
+
+  gallery: {
+    eyebrow: "Galeria",
+    title: "Momentos que aconteceram aqui",
+    photos: [
+      { src: `${IMG}/galeria/pergolado-flores.jpg`, alt: "Cerimônia montada no pergolado com flores e passarela vermelha" },
+      { src: `${IMG}/galeria/cerimonia-campo.jpg`, alt: "Bancos de madeira e arranjos de rosas para cerimônia no campo" },
+      { src: `${IMG}/galeria/buffet-noiva.jpg`, alt: "Noiva e convidados no salão, ao lado do buffet" },
+      { src: `${IMG}/galeria/cerimonia-tenda-luzes.jpg`, alt: "Convidados na cerimônia sob a tenda com varal de luzes" },
+      { src: `${IMG}/galeria/mesa-verde.jpg`, alt: "Mesa posta com guardanapos verdes e arranjo de flores" },
+      { src: `${IMG}/galeria/arco-noite.jpg`, alt: "Arco de capim dos pampas no gramado ao anoitecer" },
+      { src: `${IMG}/galeria/buque.jpg`, alt: "Noiva segurando o buquê de rosas" },
+      { src: `${IMG}/galeria/tenda-flores.jpg`, alt: "Tenda transparente com arranjo de flores suspenso" },
+      { src: `${IMG}/galeria/decoracao-estante.jpg`, alt: "Estante decorada com flores e vasos azuis" },
+      { src: `${IMG}/galeria/passarela-campo.jpg`, alt: "Passarela branca no gramado entre os bancos" },
+      { src: `${IMG}/galeria/mesas-salao.jpg`, alt: "Mesas redondas postas no salão" },
+      { src: `${IMG}/galeria/mesa-doces-madeira.jpg`, alt: "Mesa de doces sobre mesa de madeira antiga" },
+    ],
+  },
 
   steps: [
     { icon: "MessageCircle", title: "Conte o seu evento", text: "Data, tipo de festa e número de convidados. A gente responde com o orçamento." },
