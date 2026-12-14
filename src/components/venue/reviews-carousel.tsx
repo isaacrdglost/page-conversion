@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Star } from "lucide-react";
 import type { VenueReview } from "@/config/venue";
 
-const SPEED = 0.035; // px por ms
+const SPEED = 0.02; // px por ms
 const RESUME_AFTER = 2500;
 const MIN_CARDS = 8;
 

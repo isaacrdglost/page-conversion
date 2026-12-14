@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ChevronRight, MapPin, Plus } from "lucide-react";
+import { ArrowRight, ChevronRight, MapPin, Plus, Star } from "lucide-react";
 import { ThemeInjector } from "@/components/theme-injector";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { InstagramIcon } from "@/components/icons/instagram";
@@ -71,9 +71,9 @@ function Highlights({ items }: { items: string[] }) {
   );
 }
 
-function StatItem({ stat, hidden = false, className = "" }: { stat: VenueConfig["stats"][number]; hidden?: boolean; className?: string }) {
+function StatItem({ stat }: { stat: VenueConfig["stats"][number] }) {
   return (
-    <li aria-hidden={hidden || undefined} className={`flex shrink-0 items-center gap-3 ${className}`}>
+    <li className="flex items-center gap-3">
       <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background text-primary">
         <Icon name={stat.icon} size={18} />
       </span>
@@ -219,15 +219,19 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
         </section>
 
         <section aria-label="Números" className="border-y border-border bg-muted">
-          {/* Celular: os números passam devagar numa faixa. */}
-          <div className="overflow-hidden py-5 sm:hidden">
-            <ul className="venue-marquee venue-marquee-slow flex w-max">
-              {[...c.stats, ...c.stats].map((s, i) => (
-                <StatItem key={i} stat={s} hidden={i >= c.stats.length} className="pr-10" />
-              ))}
-            </ul>
-          </div>
-          <ul className={`${WRAP} hidden grid-cols-4 py-7 sm:grid`}>
+          {/* Celular: números parados, empilhados em coluna. */}
+          <ul className={`${WRAP} grid grid-cols-3 gap-2 py-5 sm:hidden`}>
+            {c.stats.map((s) => (
+              <li key={s.label} className="flex flex-col items-center text-center">
+                <span aria-hidden className="text-primary">
+                  <Icon name={s.icon} size={16} />
+                </span>
+                <CountUp value={s.value} className="mt-1.5 block font-heading text-[1.75rem] leading-none text-foreground" />
+                <span className="mt-1 text-[11px] leading-tight text-muted-foreground">{s.label}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className={`${WRAP} hidden grid-cols-3 py-7 sm:grid`}>
             {c.stats.map((s) => (
               <StatItem key={s.label} stat={s} />
             ))}
@@ -309,6 +313,15 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
             <div className="mt-8 lg:relative lg:left-1/2 lg:w-screen lg:-translate-x-1/2">
               <ReviewsCarousel items={c.reviews.items} />
             </div>
+            <a
+              href={c.google.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-primary"
+            >
+              <Star aria-hidden className="h-4 w-4 fill-amber-400 text-amber-400" />
+              Avaliar no Google
+            </a>
           </div>
         </section>
 

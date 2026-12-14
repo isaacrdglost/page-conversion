@@ -70,7 +70,6 @@ export const recantoCeuAzul: VenueConfig = {
 
   stats: [
     { value: "400", label: "convidados", icon: "Users" },
-    { value: "332", label: "avaliações no Google", icon: "Star" },
     { value: "4h", label: "fim da festa", icon: "Moon" },
     { value: "1", label: "evento por dia", icon: "CalendarCheck" },
   ],
@@ -185,13 +184,13 @@ export const recantoCeuAzul: VenueConfig = {
       { quote: "As duas festas mais importantes que realizamos foram realizadas nessa chácara. Nosso casamento em 2015 e o 1º aninho de nossa filha em 2023. O lugar é perfeito, tudo muito organizado, recomendamos muito a todos!", author: "Mariane C.", kind: "Casamento e aniversário", rating: 5, source: "Google", date: "2023" },
       { quote: "Local excelente, amplo, lindo. Fui numa confraternização de fim de ano da empresa e fomos muito bem recebidos e a comida é ótima. Super recomendo.", author: "Sandra M.", kind: "Confraternização de empresa", rating: 5, source: "Google", date: "2023" },
       { quote: "Vamos lá todo ano em novembro, com a igreja, boas conversas, momentos de comunhão e diversão.", author: "Quarentona", kind: "Encontro da igreja", rating: 5, source: "Google", date: "2026" },
-      { quote: "Excelente estrutura para eventos! Atendimento exemplar e comida maravilhosa. Recomendo.", author: "Vanessa A.", rating: 5, source: "Google", date: "2019" },
-      { quote: "Lugar lindo, aconchegante, muito bom e atendimento de primeira. Fomos muito bem atendidos e a comida maravilhosa, tudo feito com muito carinho. Super recomendo.", author: "Gustavo R.", rating: 5, source: "Google", date: "2023" },
+      { quote: "Excelente estrutura para eventos! Atendimento exemplar e comida maravilhosa. Recomendo.", author: "Vanessa A.", kind: "Evento", rating: 5, source: "Google", date: "2019" },
+      { quote: "Lugar lindo, aconchegante, muito bom e atendimento de primeira. Fomos muito bem atendidos e a comida maravilhosa, tudo feito com muito carinho. Super recomendo.", author: "Gustavo R.", kind: "Evento", rating: 5, source: "Google", date: "2023" },
       { quote: "Lugar maravilhoso!", author: "Franiele G.", kind: "Festa", rating: 5, source: "Google", date: "2026" },
-      { quote: "Lugar lindo, comida muito saborosa com bastante variedade, piscina aquecida, banheiro com duchas que não dá vontade de sair. Super recomendo, espero voltar em breve!", author: "Nara O.", rating: 5, source: "Google", date: "2023" },
-      { quote: "Lindo recanto, um lugar para ficar muito à vontade. Todas as paisagens são lindas em volta, fora que estão sempre reformando e melhorando suas comodidades!", author: "Lucas S.", rating: 5, source: "Google", date: "2024" },
-      { quote: "Lugar top, comida excelente, super recomendo!", author: "Claudinei S.", rating: 5, source: "Google", date: "2023" },
-      { quote: "Ótima estrutura, atendimento excelente.", author: "Elaine H.", rating: 4, source: "Google", date: "2022" },
+      { quote: "Lugar lindo, comida muito saborosa com bastante variedade, piscina aquecida, banheiro com duchas que não dá vontade de sair. Super recomendo, espero voltar em breve!", author: "Nara O.", kind: "Evento", rating: 5, source: "Google", date: "2023" },
+      { quote: "Lindo recanto, um lugar para ficar muito à vontade. Todas as paisagens são lindas em volta, fora que estão sempre reformando e melhorando suas comodidades!", author: "Lucas S.", kind: "Evento", rating: 5, source: "Google", date: "2024" },
+      { quote: "Lugar top, comida excelente, super recomendo!", author: "Claudinei S.", kind: "Aniversário", rating: 5, source: "Google", date: "2023" },
+      { quote: "Ótima estrutura, atendimento excelente.", author: "Elaine H.", kind: "Evento", rating: 4, source: "Google", date: "2022" },
     ],
   },
 
