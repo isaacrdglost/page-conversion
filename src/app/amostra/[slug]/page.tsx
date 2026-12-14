@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { amostras } from "@/config/amostras";
-import { SiteTemplate } from "@/components/site-template";
+import { VenueTemplate } from "@/components/venue/venue-template";
 
 export function generateStaticParams(): { slug: string }[] {
   return Object.keys(amostras).map((slug) => ({ slug }));
@@ -27,5 +27,5 @@ export default async function AmostraPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const config = amostras[slug];
   if (!config) notFound();
-  return <SiteTemplate config={config} year={new Date().getFullYear()} demo={false} />;
+  return <VenueTemplate config={config} year={new Date().getFullYear()} />;
 }

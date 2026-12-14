@@ -18,23 +18,13 @@ import { DemoFloat } from "@/components/demo-float";
 import { DemoPitchModal } from "@/components/demo-pitch";
 import { PromoModal } from "@/components/promo-modal";
 import { ExampleBadge } from "@/components/example-badge";
-import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 
 /**
  * Renderiza uma One-Page completa a partir de um SiteConfig.
  * Cada template (cliente) é só um config diferente passado aqui.
  * O ThemeInjector aplica o tema desta página, sobrescrevendo os defaults.
  */
-export function SiteTemplate({
-  config: c,
-  year,
-  demo = true,
-}: {
-  config: SiteConfig;
-  year: number;
-  /** false = amostra de cliente: sem pop-up nem pitch, os botões levam ao WhatsApp dele. */
-  demo?: boolean;
-}) {
+export function SiteTemplate({ config: c, year }: { config: SiteConfig; year: number }) {
   const wa = whatsappHref(c.contact);
 
   const sections: Record<SectionKey, React.ReactNode> = {
@@ -67,16 +57,10 @@ export function SiteTemplate({
         ))}
       </main>
       <Footer footer={c.footer} fallbackName={c.header.logoText} year={year} />
-      {demo ? (
-        <>
-          <DemoFloat />
-          <DemoPitchModal niche={c.header.subtitle} />
-          <PromoModal promo={c.promo} />
-          <ExampleBadge />
-        </>
-      ) : (
-        <WhatsAppFloat href={wa} />
-      )}
+      <DemoFloat />
+      <DemoPitchModal niche={c.header.subtitle} />
+      <PromoModal promo={c.promo} />
+      <ExampleBadge />
     </>
   );
 }

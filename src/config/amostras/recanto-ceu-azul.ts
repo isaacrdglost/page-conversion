@@ -1,38 +1,39 @@
-import type { SiteConfig } from "../types";
+import type { VenueConfig } from "../venue";
 
 /**
  * Amostra para o Recanto Céu Azul (São José dos Pinhais). Rota: /amostra/recanto-ceu-azul
+ * Identidade: logo e verdes do próprio espaço (folha verde e mostarda).
  * Fontes: Instagram @recantoceuazuloficial, anúncio no casamentos.com.br e perfil no Google.
- * Preços e datas ficam sob consulta: o atendimento deles pede data, tipo, pessoas e serviços.
+ * Preço fica sob consulta: o atendimento deles pede data, tipo, pessoas e serviços.
  */
 const IMG = "/recanto-ceu-azul";
 
-export const recantoCeuAzul: SiteConfig = {
+export const recantoCeuAzul: VenueConfig = {
   theme: {
-    primary: "#1F4E79",
+    primary: "#505926",
     primaryForeground: "#FFFFFF",
-    secondary: "#E4EDF6",
-    background: "#FFFFFF",
-    foreground: "#1C2430",
+    secondary: "#EDEBD9",
+    background: "#FBFAF5",
+    foreground: "#22251A",
     card: "#FFFFFF",
-    muted: "#F3F7FB",
-    surfaceDark: "#14263B",
-    surfaceDarkForeground: "#E8EEF5",
-    radius: "0.5rem",
-    fonts: { heading: "playfair", body: "manrope" },
+    muted: "#F2F0E6",
+    surfaceDark: "#2F3517",
+    surfaceDarkForeground: "#F4F2E6",
+    radius: "0.375rem",
+    fonts: { heading: "cormorant", body: "manrope" },
   },
 
   seo: {
-    title: "Recanto Céu Azul · Chácara para eventos em São José dos Pinhais",
+    title: "Recanto Céu Azul · Chácara para casamentos e eventos em São José dos Pinhais",
     description:
-      "Casamentos, 15 anos, formaturas e eventos corporativos numa chácara no Miringuava, em São José dos Pinhais. Consulte a sua data pelo WhatsApp.",
+      "Casamentos, 15 anos, formaturas e eventos de empresa numa chácara no Miringuava, em São José dos Pinhais. Até 400 convidados, um evento por dia.",
     url: "https://www.recantoceuazul.com.br",
   },
 
   contact: {
     whatsapp: "5541987108920",
     whatsappMessage:
-      "Olá! Vim pelo site e quero um orçamento.\nData do evento:\nTipo de evento:\nNúmero de pessoas:\nServiços que quero contratar:",
+      "Olá! Vim pelo site e quero um orçamento.\n\nData do evento: \nTipo de evento: \nNúmero de pessoas: \nServiços que quero contratar: ",
     phoneDisplay: "(41) 98710-8920",
     instagram: "https://www.instagram.com/recantoceuazuloficial/",
     instagramHandle: "@recantoceuazuloficial",
@@ -41,187 +42,167 @@ export const recantoCeuAzul: SiteConfig = {
       "https://maps.google.com/maps?q=Rua%20Francisco%20Burakowski%2C%201688%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais&t=&z=14&ie=UTF8&iwloc=&output=embed",
   },
 
-  header: {
-    logoText: "Recanto Céu Azul",
-    monogram: "CA",
-    subtitle: "Espaço para eventos",
-    links: [],
-    ctaLabel: "Consultar data",
-  },
+  logo: { src: `${IMG}/logo.svg`, alt: "Recanto Céu Azul", width: 882, height: 462 },
+
+  nav: [
+    { label: "O espaço", href: "#espaco" },
+    { label: "Casamentos", href: "#casamentos" },
+    { label: "15 anos", href: "#quinze-anos" },
+    { label: "Empresas", href: "#empresas" },
+    { label: "Dúvidas", href: "#duvidas" },
+  ],
 
   hero: {
     eyebrow: "Chácara para eventos · São José dos Pinhais",
-    headline: "Seu evento ao ar livre, **no meio do verde**.",
-    subheadline:
-      "Casamentos, 15 anos, formaturas e eventos de empresa numa chácara no Miringuava, a poucos minutos da cidade. Salão climatizado, gazebo para cerimônia e espaço só pra você no dia.",
-    primaryCta: "Consultar minha data",
-    image: `${IMG}/gazebo.jpg`,
-    imageAlt: "Gazebo de madeira para cerimônia ao ar livre, com bancos e jardim",
-    badges: ["Até 400 convidados", "Um evento por dia"],
-    floatCard: { icon: "Star", value: "4,7", label: "332 avaliações no Google" },
+    title: "Casamentos e festas no meio do verde",
+    text: "Uma chácara no Miringuava, perto da cidade, com salão climatizado, gazebo para cerimônia ao ar livre e espaço só pra você no dia.",
+    cta: "Consultar minha data",
+    secondaryCta: "Conhecer o espaço",
+    photos: [
+      { src: `${IMG}/gazebo.jpg`, alt: "Gazebo de madeira para cerimônia ao ar livre, com bancos no gramado" },
+      { src: `${IMG}/casamento-jardim.jpg`, alt: "Noivos comemorando com os padrinhos no jardim" },
+      { src: `${IMG}/mesa-posta.jpg`, alt: "Mesa posta com arranjo de flores no salão" },
+    ],
+    proof: ["4,7 no Google · 332 avaliações", "Até 400 convidados", "Um evento por dia"],
   },
 
-  gallery: {
-    title: "Eventos que **aconteceram aqui**",
-    subtitle: "Fotos reais do Recanto Céu Azul.",
-    layout: "grid",
-    items: [
-      { image: `${IMG}/casamento-jardim.jpg`, label: "Casamento no jardim" },
-      { image: `${IMG}/noivos.jpg`, label: "Ensaio dos noivos" },
-      { image: `${IMG}/mesa-posta.jpg`, label: "Mesa posta" },
-      { image: `${IMG}/painel-15-anos.jpg`, label: "Festa de 15 anos" },
-      { image: `${IMG}/mesa-doces.jpg`, label: "Mesa de doces" },
-      { image: `${IMG}/salao-flores.jpg`, label: "Salão decorado" },
+  space: {
+    eyebrow: "O espaço",
+    title: "Natureza e estrutura no mesmo lugar",
+    text: "Você pode alugar só o espaço e trazer seus fornecedores, ou fechar com o buffet e os serviços da casa.",
+    features: [
+      { title: "Salão climatizado", text: "Amplo, para recepção, jantar e pista." },
+      { title: "Gazebo e jardins", text: "Cerimônia ao ar livre com mesa rústica e bancos de madeira." },
+      { title: "Piscina e parquinho", text: "Área externa para as crianças e para as fotos." },
+      { title: "Alojamento", text: "Feminino e masculino, com banheiros, para quem vai ficar." },
+      { title: "Buffet próprio", text: "Cozinha tradicional e regional, com cardápio montado com você." },
+      { title: "Estacionamento", text: "No local, com acessibilidade para PcD." },
+    ],
+    photos: [
+      { src: `${IMG}/vista-aerea.jpg`, alt: "Vista aérea da chácara, com gramado e mata ao redor", label: "Vista aérea" },
+      { src: `${IMG}/salao-mesas.jpg`, alt: "Salão com mesas postas e arranjos de flores", label: "Salão" },
+      { src: `${IMG}/salao-flores.jpg`, alt: "Mesa de honra com flores no salão", label: "Mesa de honra" },
+      { src: `${IMG}/bolo.jpg`, alt: "Bolo branco de três andares com painel de fundo", label: "Bolo" },
+      { src: `${IMG}/mesa-doces.jpg`, alt: "Mesa de doces decorada com flores", label: "Mesa de doces" },
     ],
   },
 
-  services: {
-    title: "Para cada **celebração**",
-    subtitle: "Você escolhe: só o espaço ou o pacote com buffet, decoração e equipe.",
-    items: [
-      {
-        icon: "Heart",
-        title: "Casamentos",
-        description: "Cerimônia no gazebo, recepção no salão e festa até de madrugada.",
-      },
-      {
-        icon: "Cake",
-        title: "15 anos e aniversários",
-        description: "Espaço para a família toda, com parquinho e área externa.",
-      },
-      {
-        icon: "GraduationCap",
-        title: "Formaturas",
-        description: "Salão amplo para receber a turma e os convidados.",
-      },
-      {
-        icon: "Briefcase",
-        title: "Eventos corporativos",
-        description: "Confraternizações e encontros de empresa com estacionamento no local.",
-      },
-      {
-        icon: "UtensilsCrossed",
-        title: "Buffet próprio",
-        description: "Cozinha tradicional e regional, com cardápio montado com você.",
-      },
-      {
-        icon: "Sparkles",
-        title: "Decoração e som",
-        description: "Decoração, iluminação, DJ e cerimonialista sob consulta.",
-      },
-    ],
-  },
-
-  about: {
-    title: "Natureza e estrutura **no mesmo lugar**",
-    paragraphs: [
-      "O Recanto Céu Azul é uma chácara no Miringuava, em São José dos Pinhais. Tem salão climatizado, gazebo para cerimônia ao ar livre, jardins, piscina e alojamento com banheiros para quem vai ficar.",
-      "Recebemos um evento por dia. Assim o espaço inteiro fica com você e seus convidados, do começo ao fim da festa.",
-    ],
-    image: `${IMG}/vista-aerea.jpg`,
-    imageAlt: "Vista aérea da chácara, com gramado e mata ao redor",
-    credentials: [
-      { label: "Salão climatizado e gazebo para cerimônia" },
-      { label: "Jardins, piscina e parquinho" },
-      { label: "Alojamento feminino e masculino com banheiros" },
-      { label: "Estacionamento e acessibilidade" },
-    ],
-    signatureName: "Recanto Céu Azul",
-    signatureTitle: "Espaço para eventos",
-  },
-
-  stats: {
-    items: [
-      { value: "400", label: "convidados", icon: "Users" },
-      { value: "1", label: "evento por dia", icon: "Calendar" },
-      { value: "4,7", label: "nota no Google", icon: "Star" },
-      { value: "332", label: "avaliações", icon: "MessageCircle" },
-    ],
-  },
-
-  testimonials: {
-    title: "Quem fez a festa **aqui**",
-    subtitle: "Trechos de avaliações reais publicadas no Casamentos.com.br.",
-    google: {
-      rating: "4,7",
-      reviewsLabel: "332 avaliações",
-      url: "https://maps.google.com/maps?cid=14169365746073509280",
+  events: [
+    {
+      id: "casamentos",
+      eyebrow: "Casamentos",
+      title: "Do sim no gazebo à festa até de madrugada",
+      text: "Cerimônia ao ar livre, recepção no salão e a festa no mesmo lugar, sem deslocamento para os convidados.",
+      highlights: [
+        "Gazebo com bancos de madeira para a cerimônia",
+        "Festa liberada até as 4h",
+        "Fotógrafo, DJ e bolo de sua escolha, sem exclusividade",
+        "Alojamento para os noivos e a família",
+      ],
+      photos: [
+        { src: `${IMG}/casamento-jardim.jpg`, alt: "Noivos comemorando no jardim com os padrinhos" },
+        { src: `${IMG}/noivos.jpg`, alt: "Retrato dos noivos ao ar livre" },
+        { src: `${IMG}/noivos-jardim.jpg`, alt: "Noivos abraçados sob as árvores" },
+      ],
+      cta: "Orçar meu casamento",
+      formType: "Casamento",
     },
+    {
+      id: "quinze-anos",
+      eyebrow: "15 anos e aniversários",
+      title: "Uma festa do tamanho da família",
+      text: "Salão para receber todo mundo, área externa para as crianças e a decoração montada do seu jeito.",
+      highlights: [
+        "Painel, mesa de doces e decoração sob medida",
+        "Parquinho e piscina de bolinhas para as crianças",
+        "Buffet da casa ou o seu",
+      ],
+      photos: [
+        { src: `${IMG}/painel-15-anos.jpg`, alt: "Painel de folhagens e flores com o número 15 iluminado" },
+        { src: `${IMG}/mesa-flores-15.jpg`, alt: "Estante com flores e fotos da debutante" },
+        { src: `${IMG}/mesa-doces.jpg`, alt: "Mesa de doces com arranjo suspenso de flores" },
+      ],
+      cta: "Orçar minha festa",
+      formType: "15 anos ou aniversário",
+    },
+    {
+      id: "empresas",
+      eyebrow: "Formaturas e empresas",
+      title: "Confraternizações com espaço de sobra",
+      text: "Para formaturas, festas de fim de ano e encontros de equipe, com estacionamento e salão climatizado.",
+      highlights: [
+        "Até 400 convidados",
+        "Estacionamento no local",
+        "Campo de futebol suíço e área de lazer",
+      ],
+      photos: [
+        { src: `${IMG}/salao-mesas.jpg`, alt: "Salão montado com mesas redondas" },
+        { src: `${IMG}/mesa-honra.jpg`, alt: "Mesa principal decorada com flores laranja" },
+        { src: `${IMG}/mesa-posta.jpg`, alt: "Detalhe de mesa posta" },
+      ],
+      cta: "Orçar meu evento",
+      formType: "Formatura ou evento de empresa",
+    },
+  ],
+
+  steps: [
+    { title: "Conte o seu evento", text: "Data, tipo de festa e número de convidados. A gente responde com o orçamento." },
+    { title: "Visite a chácara", text: "Marque um horário para conhecer o salão, o gazebo e os jardins." },
+    { title: "Garanta a data", text: "A reserva é feita com contrato e sinal. Um evento por dia, então a data é sua." },
+  ],
+
+  reviews: {
+    title: "Quem fez a festa aqui",
+    google: { rating: "4,7", count: "332 avaliações", url: "https://maps.google.com/maps?cid=14169365746073509280" },
     items: [
-      {
-        quote: "Fomos recepcionados muito bem.",
-        author: "Daiane",
-        role: "Casamento, 2025",
-        rating: 5,
-      },
-      {
-        quote: "Lugar perfeito.",
-        author: "Valéria",
-        role: "Casamento, 2022",
-        rating: 5,
-      },
-      {
-        quote: "A dona é bem querida.",
-        author: "Sandrielly",
-        role: "Casamento",
-        rating: 5,
-      },
+      { quote: "Fomos recepcionados muito bem.", author: "Daiane", detail: "Casamento, 2025", source: "Casamentos.com.br" },
+      { quote: "Lugar perfeito.", author: "Valéria", detail: "Casamento, 2022", source: "Casamentos.com.br" },
+      { quote: "A dona é bem querida.", author: "Sandrielly", detail: "Casamento", source: "Casamentos.com.br" },
     ],
   },
 
-  faq: {
-    title: "Antes de **reservar**",
-    items: [
-      {
-        question: "Quanto custa?",
-        answer:
-          "Depende da data, do número de convidados e dos serviços. Mande esses dados no WhatsApp que a gente monta o orçamento do seu evento.",
-      },
-      {
-        question: "Posso alugar só o espaço?",
-        answer:
-          "Pode. Você aluga só o espaço e traz os seus fornecedores, ou fecha com o nosso buffet e serviços.",
-      },
-      {
-        question: "Posso trazer meu fotógrafo, DJ ou bolo?",
-        answer: "Pode. Não exigimos exclusividade de fotógrafo nem de música, e o bolo pode vir de fora.",
-      },
-      {
-        question: "Como funciona a reserva?",
-        answer:
-          "A data é garantida com contrato e sinal. As condições de pagamento a gente passa junto com o orçamento.",
-      },
-      {
-        question: "Posso visitar a chácara?",
-        answer: "Pode e recomendamos. Combine o melhor horário pelo WhatsApp.",
-      },
-    ],
-  },
+  faq: [
+    {
+      question: "Quanto custa?",
+      answer:
+        "Depende da data, do número de convidados e dos serviços. Preencha o pedido de orçamento que a gente responde com os valores do seu evento.",
+    },
+    {
+      question: "Posso alugar só o espaço?",
+      answer: "Pode. Você aluga o espaço e traz seus fornecedores, ou fecha com o buffet e os serviços da casa.",
+    },
+    {
+      question: "Posso trazer fotógrafo, DJ e bolo?",
+      answer: "Pode. Não exigimos exclusividade de fotógrafo nem de música, e o bolo pode vir de fora.",
+    },
+    {
+      question: "Até que horas vai a festa?",
+      answer: "A festa pode ir até as 4h.",
+    },
+    {
+      question: "Como funciona a reserva?",
+      answer: "A data é garantida com contrato e sinal. As condições de pagamento vão junto com o orçamento.",
+    },
+    {
+      question: "Posso visitar a chácara?",
+      answer: "Pode e recomendamos. Combine o melhor horário pelo WhatsApp.",
+    },
+  ],
 
-  cta: {
-    subtitle: "Um evento por dia.",
+  quote: {
     title: "Veja se a sua data está livre",
-    note: "Mande a data, o tipo de evento e o número de pessoas. A gente responde com o orçamento.",
-    primaryCta: "Consultar pelo WhatsApp",
+    text: "Preencha o básico e a mensagem chega pronta no nosso WhatsApp. Respondemos com o orçamento e os horários de visita.",
+    types: ["Casamento", "15 anos ou aniversário", "Formatura", "Evento de empresa", "Outro"],
+    services: ["Só o espaço", "Buffet", "Decoração", "Iluminação e DJ", "Cerimonialista", "Alojamento"],
   },
 
   location: {
-    title: "Como **chegar**",
-    subtitle: "No Miringuava, área rural de São José dos Pinhais, perto da cidade.",
-    hours: [
-      { days: "Visitas", hours: "Com hora marcada" },
-      { days: "Orçamentos", hours: "Pelo WhatsApp" },
-    ],
+    title: "No Miringuava, perto da cidade",
+    text: "Área rural de São José dos Pinhais, com acesso fácil para quem vem de Curitiba e região.",
   },
 
   footer: {
-    monogram: "CA",
-    name: "Recanto Céu Azul",
-    subline: "Espaço para eventos · Casamentos, 15 anos, formaturas e corporativos",
-    copyright: "São José dos Pinhais, PR",
-  },
-
-  sections: {
-    order: ["hero", "gallery", "services", "about", "stats", "testimonials", "faq", "cta", "location"],
+    line: "Espaço para eventos · Casamentos, 15 anos, formaturas e empresas",
+    city: "São José dos Pinhais, PR",
   },
 };
