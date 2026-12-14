@@ -115,7 +115,7 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
     <MotionRoot>
       <ThemeInjector theme={c.theme} />
 
-      <header data-native-cursor className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className={`${WRAP} flex h-16 items-center justify-between gap-6`}>
           <a href="#topo" aria-label={c.logo.alt} className="shrink-0">
             <Image src={c.logo.src} alt={c.logo.alt} width={c.logo.width} height={c.logo.height} priority unoptimized className="h-10 w-auto" />
