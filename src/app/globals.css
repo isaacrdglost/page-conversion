@@ -139,8 +139,26 @@
     @apply bg-background text-foreground;
     font-feature-settings: "ss01", "cv01";
     -webkit-font-smoothing: antialiased;
+    /* Cursor: seta cheia tipo navegação (preta), apontando em cima à esquerda. */
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='20'%20height='20'%20viewBox='0%200%2028%2028'%3E%3Cpath%20d='M3.5%203.5L24%2012.5L15%2015L12.5%2024Z'%20fill='%23111'%20stroke='%23111'%20stroke-width='3'%20stroke-linejoin='round'%20stroke-linecap='round'/%3E%3C/svg%3E") 3 3, auto;
   }
+  /* Clicáveis: mesma seta preta, só um pouco maior (magnificação sutil, estilo Apple). */
   a, button, [role="button"], label, summary, [data-slot="trigger"] {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2028%2028'%3E%3Cpath%20d='M3.5%203.5L24%2012.5L15%2015L12.5%2024Z'%20fill='%23111'%20stroke='%23111'%20stroke-width='3'%20stroke-linejoin='round'%20stroke-linecap='round'/%3E%3C/svg%3E") 4 4, pointer;
+  }
+  /* Seção escura: a seta vira branca (cursor é herdado pelos filhos). */
+  .cursor-invert {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='20'%20height='20'%20viewBox='0%200%2028%2028'%3E%3Cpath%20d='M3.5%203.5L24%2012.5L15%2015L12.5%2024Z'%20fill='%23fff'%20stroke='%23fff'%20stroke-width='3'%20stroke-linejoin='round'%20stroke-linecap='round'/%3E%3C/svg%3E") 3 3, auto;
+  }
+  /* Clicáveis dentro da seção escura: branca e maior. */
+  .cursor-invert a, .cursor-invert button, .cursor-invert [role="button"], .cursor-invert label, .cursor-invert summary {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2028%2028'%3E%3Cpath%20d='M3.5%203.5L24%2012.5L15%2015L12.5%2024Z'%20fill='%23fff'%20stroke='%23fff'%20stroke-width='3'%20stroke-linejoin='round'%20stroke-linecap='round'/%3E%3C/svg%3E") 4 4, pointer;
+  }
+  /* Sites de clientes usam o cursor padrão do sistema. */
+  body:has([data-native-cursor]) {
+    cursor: auto;
+  }
+  body:has([data-native-cursor]) :is(a, button, [role="button"], label, summary, [data-slot="trigger"]) {
     cursor: pointer;
   }
   html {

@@ -42,7 +42,7 @@ export function Authority() {
   return (
     <HomeSection
       id="experiencia"
-      className="bg-foreground text-background"
+      className="cursor-invert bg-foreground text-background"
       innerClassName="relative overflow-hidden py-28 sm:py-36"
     >
       {/* Brilho base */}
