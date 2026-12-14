@@ -42,6 +42,7 @@ export const recantoCeuAzul: VenueConfig = {
       "https://maps.google.com/maps?q=Rua%20Francisco%20Burakowski%2C%201688%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais&t=&z=14&ie=UTF8&iwloc=&output=embed",
   },
 
+  facebook: "https://www.facebook.com/RecantoCeuAzul/",
   logo: { src: `${IMG}/logo.svg`, alt: "Recanto Céu Azul", width: 882, height: 462 },
   google: { score: 4.7, count: 332, url: "https://maps.google.com/maps?cid=14169365746073509280" },
 
@@ -60,9 +61,9 @@ export const recantoCeuAzul: VenueConfig = {
     cta: "Consultar data",
     secondaryCta: "Ver o espaço",
     photos: [
-      { src: `${IMG}/cerimonia-tenda.jpg`, alt: "Cerimônia ao ar livre com tenda transparente, bancos de madeira e passarela vermelha", focus: "50% 85%" },
-      { src: `${IMG}/altar-pergolado.jpg`, alt: "Altar no pergolado decorado com flores tropicais" },
-      { src: `${IMG}/salao.jpg`, alt: "Salão com paredes de vidro e mesas redondas decoradas" },
+      { src: `${IMG}/noivos-brinde.jpg`, alt: "Noivos sorrindo e brindando com espumante no salão", focus: "50% 30%" },
+      { src: `${IMG}/madrinhas.jpg`, alt: "Noiva e madrinhas no gramado em frente ao pergolado", focus: "50% 75%" },
+      { src: `${IMG}/padrinhos.jpg`, alt: "Noivo carregado pelos padrinhos no gramado", focus: "50% 70%" },
     ],
   },
 
@@ -107,9 +108,9 @@ export const recantoCeuAzul: VenueConfig = {
         "Alojamento para os noivos e a família",
       ],
       photos: [
-        { src: `${IMG}/madrinhas.jpg`, alt: "Noiva e madrinhas no gramado em frente ao pergolado", focus: "50% 75%" },
         { src: `${IMG}/noivos-carro.jpg`, alt: "Noivos abraçados ao lado de um carro antigo, com o véu ao vento" },
-        { src: `${IMG}/noivos-brinde.jpg`, alt: "Noivos brindando no salão" },
+        { src: `${IMG}/cerimonia-convidados.jpg`, alt: "Convidados sentados nos bancos durante a cerimônia no gramado", focus: "50% 80%" },
+        { src: `${IMG}/noiva-gramado.jpg`, alt: "Noiva sentada no gramado com o vestido aberto e buquê de rosas" },
       ],
       cta: "Orçar meu casamento",
       formType: "casamento",
@@ -161,9 +162,9 @@ export const recantoCeuAzul: VenueConfig = {
   reviews: {
     title: "Quem fez a festa aqui",
     items: [
-      { quote: "Fomos recepcionados muito bem.", author: "Daiane", detail: "Casamento, 2025", source: "Casamentos.com.br" },
-      { quote: "Lugar perfeito.", author: "Valéria", detail: "Casamento, 2022", source: "Casamentos.com.br" },
-      { quote: "A dona é bem querida.", author: "Sandrielly", detail: "Casamento", source: "Casamentos.com.br" },
+      { quote: "Fomos recepcionados muito bem.", author: "Daiane", kind: "Casamento", rating: 5, source: "Casamentos.com.br", date: "out/2025" },
+      { quote: "Lugar perfeito.", author: "Valéria", kind: "Casamento", rating: 5, source: "Casamentos.com.br", date: "abr/2022" },
+      { quote: "A dona é bem querida.", author: "Sandrielly", kind: "Casamento", rating: 5, source: "Casamentos.com.br", date: "nov/2016" },
     ],
   },
 

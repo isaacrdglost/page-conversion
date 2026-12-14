@@ -26,10 +26,21 @@ export interface VenueEvent {
   formType: string;
 }
 
+export interface VenueReview {
+  quote: string;
+  author: string;
+  /** Tipo de evento, vira o filtro do carrossel: "Casamento", "15 anos"... */
+  kind: string;
+  rating: number;
+  source: string;
+  date: string;
+}
+
 export interface VenueConfig {
   theme: ThemeConfig;
   seo: SeoConfig;
   contact: ContactConfig;
+  facebook?: string;
   logo: { src: string; alt: string; width: number; height: number };
   google: { score: number; count: number; url: string };
   nav: { label: string; href: string }[];
@@ -53,7 +64,7 @@ export interface VenueConfig {
   steps: { title: string; text: string; icon: IconName }[];
   reviews: {
     title: string;
-    items: { quote: string; author: string; detail: string; source: string }[];
+    items: VenueReview[];
   };
   faq: FaqItem[];
   quote: {

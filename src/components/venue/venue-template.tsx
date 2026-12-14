@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, MapPin, Plus, Quote } from "lucide-react";
+import { ArrowRight, MapPin, Plus } from "lucide-react";
 import { ThemeInjector } from "@/components/theme-injector";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { WhatsappIcon } from "@/components/icons/whatsapp";
@@ -10,6 +10,8 @@ import { Icon } from "@/lib/icons";
 import { QuoteForm } from "@/components/venue/quote-form";
 import { GoogleRating } from "@/components/venue/google-rating";
 import { MotionRoot } from "@/components/venue/motion-root";
+import { Photo } from "@/components/venue/photo";
+import { ReviewsCarousel } from "@/components/venue/reviews-carousel";
 import type { VenueConfig, VenueEvent, VenuePhoto } from "@/config/venue";
 
 /** Conteúdo um pouco mais estreito que o padrão, para centralizar a leitura. */
@@ -36,37 +38,6 @@ function Title({ children, className = "" }: { children: string; className?: str
     <h2 className={`font-heading text-[2.25rem] font-medium leading-[1.05] text-foreground sm:text-5xl ${className}`}>
       {children}
     </h2>
-  );
-}
-
-function Photo({
-  photo,
-  className,
-  sizes,
-  priority = false,
-}: {
-  photo: VenuePhoto;
-  className: string;
-  sizes: string;
-  priority?: boolean;
-}) {
-  return (
-    <figure className={`group relative overflow-hidden rounded-md bg-muted ${className}`}>
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        style={photo.focus ? { objectPosition: photo.focus } : undefined}
-        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
-      />
-      {photo.label ? (
-        <figcaption className="absolute bottom-2 left-2 rounded-sm bg-background/90 px-2 py-1 text-xs font-medium text-foreground">
-          {photo.label}
-        </figcaption>
-      ) : null}
-    </figure>
   );
 }
 
@@ -292,19 +263,8 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
               <Title>{c.reviews.title}</Title>
               <GoogleRating google={c.google} />
             </Reveal>
-            <div className="-mx-6 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:-mx-10 sm:px-10 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
-              {c.reviews.items.map((r, i) => (
-                <Reveal key={r.author} delay={0.08 * i} className="w-[82%] shrink-0 snap-center md:w-auto">
-                  <figure className="flex h-full flex-col rounded-md border border-border bg-card p-6">
-                    <Quote aria-hidden className="h-6 w-6 text-primary/40" />
-                    <blockquote className="mt-3 flex-1 font-heading text-2xl leading-snug text-foreground">{r.quote}</blockquote>
-                    <figcaption className="mt-5 text-sm text-muted-foreground">
-                      <span className="font-semibold text-foreground">{r.author}</span> · {r.detail}
-                      <span className="block text-xs">{r.source}</span>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
+            <div className="mt-8">
+              <ReviewsCarousel items={c.reviews.items} />
             </div>
           </div>
         </section>
@@ -393,12 +353,19 @@ export function VenueTemplate({ config: c, year }: { config: VenueConfig; year: 
                 <InstagramIcon className="h-5 w-5" />
               </a>
             ) : null}
+            {c.facebook ? (
+              <a href={c.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="rounded-full border border-border p-2.5 text-foreground transition-colors duration-150 hover:border-primary">
+                <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+                  <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9Z" />
+                </svg>
+              </a>
+            ) : null}
             <p className="text-sm text-muted-foreground">© {year} · {c.footer.city}</p>
           </div>
         </div>
       </footer>
 
-      <WhatsAppFloat href={waLink(phone, c.contact.whatsappMessage)} />
+      <WhatsAppFloat href={waLink(phone, "Olá! Vim pelo site e gostaria de tirar uma dúvida.")} />
     </MotionRoot>
   );
 }
