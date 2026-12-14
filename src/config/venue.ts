@@ -9,6 +9,8 @@ export interface VenuePhoto {
   src: string;
   alt: string;
   label?: string;
+  /** Ponto de foco no recorte (object-position), ex: "50% 80%". */
+  focus?: string;
 }
 
 export interface VenueEvent {

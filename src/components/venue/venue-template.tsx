@@ -58,6 +58,7 @@ function Photo({
         fill
         sizes={sizes}
         priority={priority}
+        style={photo.focus ? { objectPosition: photo.focus } : undefined}
         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
       />
       {photo.label ? (
